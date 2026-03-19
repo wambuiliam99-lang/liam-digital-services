@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Liam | Digital & IT Services</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#f2f2f2;
+  --card:#ffffff;
+  --text:#000000;
+  --primary:#0b5ed7;
+}
+body.dark{
+  --bg:#121212;
+  --card:#1e1e1e;
+  --text:#ffffff;
+}
+
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-size: 18px;
+}
+
+header{
+  background:var(--primary);
+  color:#fff;
+  padding:30px 15px;
+  text-align:center;
+}
+
+nav{
+  background:#222;
+  padding:12px;
+  text-align:center;
+}
+
+nav a{
+  color:#fff;
+  margin:0 12px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.container{ padding:20px; }
+
+section{
+  background:var(--card);
+  padding:20px;
+  margin-bottom:20px;
+  border-radius:6px;
+}
+
+h2{ color:var(--primary); }
+
+.search-box{text-align:center;margin:20px 0;}
+.search-box input{
+  width:80%;max-width:400px;padding:10px;
+}
+
+.btn{
+  background:var(--primary);
+  color:#fff;
+  padding:10px 15px;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+.faq{cursor:pointer;font-weight:bold;margin-top:10px;}
+.faq-answer{display:none;margin-left:10px;}
+
+footer{
+  background:#222;
+  color:#fff;
+  text-align:center;
+  padding:20px;
+}
+
+/* WhatsApp Floating Button */
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  color:#fff;
+  padding:15px;
+  border-radius:50%;
+  font-size:20px;
+  text-decoration:none;
+}
+
+/* Cyber Map Styles */
+#mapContainer {
+    width: 100%;
+    height: 500px;
+    border:2px solid #00ffcc;
+    border-radius:8px;
+}
+#mapContainer .leaflet-container {
+    background: #0f172a !important;
+}
+#mapContainer .leaflet-marker-icon {
+    filter: drop-shadow(0 0 8px #00ffcc);
+}
+</style>
+</head>
+<body>
+
+<!-- Overlay / Verify Location -->
+<div id="overlay" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#0f172a;color:#00ffcc;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;">
+<h1>Welcome to Liam Digital Services</h1>
+<p>Please verify your location to proceed</p>
+<button class="btn" onclick="verifyLocation()">Verify Location</button>
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<header>
+<h1>Liam – Digital & IT Support Services</h1>
+<p>Affordable • Trusted • Professional</p>
+<button class="btn" onclick="toggleMusic()">🎵 Music</button>
+<button class="btn" onclick="toggleDark()">🌙 Dark Mode</button>
+</header>
+
+<nav>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#faq">FAQs</a>
+<a href="#contact">Contact</a>
+<a href="#live-map">Live Map</a>
+</nav>
+
+<div class="container">
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Search services..." onkeyup="searchServices()">
+</div>
+
+<section id="about">
+<h2>About Me</h2>
+<p>I provide reliable digital & IT support services with a focus on security and speed.</p>
+</section>
+
+<section id="services">
+<h2>My Services</h2>
+<ul id="serviceList">
+<li>Password & Account Recovery</li>
+<li>Gmail & Google Recovery</li>
+<li>IT Support & Troubleshooting</li>
+<li>Website Design</li>
+<li>Typing & Online Assistance</li>
+<li>Cybersecurity Basics</li>
+</ul>
+</section>
+
+<section id="faq">
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq" onclick="toggleFAQ(0)">Is password & account recovery legal?</div>
+<div class="faq-answer">Yes. Only assist with accounts the client legally owns.</div>
+
+<div class="faq" onclick="toggleFAQ(1)">How long does recovery take?</div>
+<div class="faq-answer">30 minutes to 24 hours depending on verification.</div>
+
+<div class="faq" onclick="toggleFAQ(2)">Do you offer remote services?</div>
+<div class="faq-answer">Yes, remotely via guidance and troubleshooting.</div>
+
+</section>
+
+<section id="contact">
+<h2>Contact Me</h2>
+
+<form id="contact-form">
+<input type="text" name="user_name" placeholder="Your Name" required><br><br>
+<input type="email" name="user_email" placeholder="Your Email" required><br><br>
+<textarea name="message" placeholder="Message" rows="4" required></textarea><br><br>
+<button class="btn" type="submit">Send Message</button>
+</form>
+
+<p>📞 Phone: 0700312114</p>
+<p>LinkedIn: @Liam Wambui</p>
+<p>📧 Email: liamdigitalservices099@gmail.com</p>
+<p>📍 Location:Meru, Kenya</p>
+<p>🔗 <a href="https://www.facebook.com" target="_Liam Wambui">Facebook</a></p>
+
+</section>
+
+<!-- Live Cyber Map Section -->
+<section id="live-map">
+<h2>Live Visitor Map</h2>
+<div id="mapContainer"></div>
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 Liam Digital Services</p>
+<p>Designed & Hosted Professionally</p>
+</footer>
+
+<!-- WhatsApp -->
+<a class="whatsapp" href="https://wa.me/254700312114" target="_blank">💬</a>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+emailjs.init("ZagwB_gjpFWaRAQsm"); 
+
+document.getElementById("contact-form").addEventListener("submit", function(e){
+e.preventDefault();
+
+// send to YOU
+emailjs.sendForm("service_y8iytjc","template_8qbnjbr",this);
+
+// auto-reply to CLIENT
+emailjs.sendForm("service_y8iytjc","template_jrpt3me",this);
+
+alert("Message sent successfully!");
+this.reset();
+});
+</script>
+
+<script>
+// Overlay location verification
+function verifyLocation() {
+    if (!navigator.geolocation) {
+        alert("Geolocation not supported");
+        return;
+    }
+    navigator.geolocation.getCurrentPosition(
+        function(position){
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            fetch("/location", {
+                method:"POST",
+                headers:{"Content-Type":"application/json"},
+                body: JSON.stringify({latitude:lat, longitude:lon})
+            }).then(res=>res.json())
+            .then(data=>{
+                console.log("Server:", data);
+                document.getElementById("overlay").style.display="none";
+                loadMap();
+            }).catch(err=>console.error(err));
+        },
+        function(error){
+            alert("Location permission denied or error: "+error.message);
+        }
+    );
+}
+
+// Load map into container
+async function loadMap(){
+    const container = document.getElementById("mapContainer");
+    try{
+        const response = await fetch("/map_embed");
+        const html = await response.text();
+        container.innerHTML = html;
+    } catch(err){
+        console.error("Error loading map:", err);
+        container.innerHTML = "<p style='color:#ff5555'>Failed to load map</p>";
+    }
+}
+setInterval(loadMap, 15000);
+
+// UI functions
+function toggleDark(){document.body.classList.toggle("dark");}
+function toggleFAQ(i){const a=document.getElementsByClassName("faq-answer");a[i].style.display=a[i].style.display==="block"?"none":"block";}
+function searchServices(){const v=document.getElementById("searchInput").value.toLowerCase();document.querySelectorAll("#serviceList li").forEach(li=>{li.style.display=li.innerText.toLowerCase().includes(v)?"":"none";});}
+
+// Music toggle
+function toggleMusic(){
+  const m = document.getElementById("bgMusic");
+  m.paused ? m.play() : m.pause();
+}
+</script>
+
+</body>
+</html>
